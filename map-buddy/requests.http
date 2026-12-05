@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8088
+
+### Page (complete): map, search form, results list
+GET {{baseUrl}}/
+
+### Student TODO 1-3: address search (expect 200 with results; before the TODOs: 501 Integration not implemented yet)
+GET {{baseUrl}}/api/search?text=Republic Square, Yerevan
+
+### Student TODO 1-3: no matching address (expect 200 with results [] and a message)
+GET {{baseUrl}}/api/search?text=Qwxzzzq Street 999
+
+### Complete: search text too short (expect 400)
+GET {{baseUrl}}/api/search?text=Y
+
+### Complete: missing search text (expect 400)
+GET {{baseUrl}}/api/search
+
+### Student TODO 4-5: reverse geocoding near Republic Square (expect 200 with found=true)
+GET {{baseUrl}}/api/reverse?latitude=40.1811&longitude=44.5136
+
+### Student TODO 4-5: point in the ocean (expect 200 with found=false, "No address found")
+GET {{baseUrl}}/api/reverse?latitude=-48.8767&longitude=-123.3933
+
+### Complete: latitude out of range (expect 400)
+GET {{baseUrl}}/api/reverse?latitude=91&longitude=44.51
+
+### Complete: coordinates as text (expect 400)
+GET {{baseUrl}}/api/reverse?latitude=abc&longitude=44.51
+
+### Complete: missing longitude (expect 400)
+GET {{baseUrl}}/api/reverse?latitude=40.18

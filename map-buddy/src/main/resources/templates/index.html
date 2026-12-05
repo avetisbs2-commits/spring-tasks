@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  The only page of Map Buddy.  PROVIDED - students do not need to change it.
+
+  Model attributes (from MapPageController):
+    tilesConfigured, tileApiKey, tileStyle   - browser map tiles (NOT the backend key)
+    startLatitude, startLongitude, startZoom - where the map starts (Yerevan)
+
+  All address data comes from OUR backend: /api/search and /api/reverse (see static/js/app.js).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map Buddy - Address Finder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <header>
+        <h1>Map Buddy</h1>
+        <p class="intro">Find an address, or click the map to see the address of a point.</p>
+    </header>
+
+    <div class="layout">
+        <section class="side">
+            <form id="search-form" class="search" action="#" autocomplete="off">
+                <label for="search-text">Address</label>
+                <div class="search-row">
+                    <input id="search-text" name="text" type="text"
+                           placeholder="for example Republic Square, Yerevan"
+                           required minlength="2" maxlength="200">
+                    <button id="search-button" type="submit">Search</button>
+                </div>
+            </form>
+
+            <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+            <ol id="results" class="results"></ol>
+
+            <section id="point" class="point" hidden>
+                <h2>Clicked point</h2>
+                <p class="coords">Latitude <strong id="point-lat"></strong>,
+                    longitude <strong id="point-lon"></strong></p>
+                <p id="point-address" class="point-address"></p>
+            </section>
+        </section>
+
+        <section class="map-area">
+            <div id="map"
+                 th:attr="data-tiles-configured=${tilesConfigured},
+                          data-tile-key=${tileApiKey},
+                          data-tile-style=${tileStyle},
+                          data-start-lat=${startLatitude},
+                          data-start-lon=${startLongitude},
+                          data-start-zoom=${startZoom}"
+                 data-tiles-configured="false" data-tile-key="" data-tile-style="osm-bright"
+                 data-start-lat="40.1777" data-start-lon="44.5126" data-start-zoom="13"></div>
+
+            <div th:unless="${tilesConfigured}" id="tiles-setup" class="setup">
+                <h2>Map tiles are not configured</h2>
+                <p>Set the environment variable <code>GEOAPIFY_TILE_API_KEY</code> to a Geoapify
+                    key for the browser, then restart the app. See <code>README.md</code>, "Setup".</p>
+                <p>Search and map clicks still go to our backend.</p>
+            </div>
+
+            <p class="attribution-note">
+                Map tiles and addresses:
+                Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a>
+                | <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>
+                | <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+            </p>
+        </section>
+    </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

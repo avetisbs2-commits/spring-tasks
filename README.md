@@ -19,6 +19,7 @@ background jobs
 logging
 JWT authentication
 OAuth2 login
+calling an external REST API
 ```
 
 ## Project Structure
@@ -57,10 +58,22 @@ spring-tasks/
 │   ├── pom.xml
 │   ├── requests.http
 │   └── src/
-└── oauth2-login-github/
+├── oauth2-login-github/
+│   ├── README.md
+│   ├── TODO.md
+│   ├── pom.xml
+│   └── src/
+├── weather-buddy/
+│   ├── README.md
+│   ├── TODO.md
+│   ├── pom.xml
+│   ├── requests.http
+│   └── src/
+└── map-buddy/
     ├── README.md
     ├── TODO.md
     ├── pom.xml
+    ├── requests.http
     └── src/
 ```
 
@@ -74,9 +87,11 @@ job-basics      - one-time jobs, job status, and a recurring scheduler example (
 logging-basics  - SLF4J + Logback: log levels, parameterized messages, MDC correlation ids, masking, JSON logs (port 8084)
 jwt-basics      - login, signed JWTs, bearer requests, and protected endpoints (port 8085)
 oauth2-login-github - browser login with GitHub, callback, session, and profile page (port 8086)
+weather-buddy   - call the public Open-Meteo API with RestClient: JSON DTOs, mapping, timeouts, provider errors (port 8087)
+map-buddy       - address finder with a Leaflet map: Geoapify geocoding with an API key, your own provider DTOs, coordinate order, errors (port 8088)
 ```
 
-The two user modules use the same `user_crud` database and `users` table. The product module uses a separate `product_catalog` database. The jobs, logging, JWT, and GitHub login modules need no database.
+The two user modules use the same `user_crud` database and `users` table. The product module uses a separate `product_catalog` database. The jobs, logging, JWT, GitHub login, weather, and map modules need no database. The weather and map modules need internet access when you run them, but not for their tests. The map module also needs free Geoapify API keys to run (see its README).
 
 ## What You Need
 

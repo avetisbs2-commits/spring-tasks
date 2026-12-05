@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "datasource": {"sourcename": "openstreetmap", "attribution": "© OpenStreetMap contributors"},
+      "name": "Lake Sevan",
+      "country": "Armenia",
+      "country_code": "am",
+      "state": "Gegharkunik Province",
+      "lon": 45.2897,
+      "lat": 40.3833,
+      "formatted": "Lake Sevan, Gegharkunik Province, Armenia",
+      "address_line1": "Lake Sevan",
+      "address_line2": "Gegharkunik Province, Armenia",
+      "category": "natural.water",
+      "result_type": "amenity",
+      "rank": {"confidence": 1, "match_type": "full_match"},
+      "place_id": "fake-place-3"
+    },
+    {
+      "datasource": {"sourcename": "openstreetmap", "attribution": "© OpenStreetMap contributors"},
+      "name": "North Atlantic Ocean",
+      "lon": -40.5,
+      "lat": 30.25,
+      "formatted": "North Atlantic Ocean",
+      "address_line1": "North Atlantic Ocean",
+      "address_line2": "",
+      "category": "natural.water",
+      "result_type": "amenity",
+      "rank": {"confidence": 0.8, "match_type": "full_match"},
+      "place_id": "fake-place-4"
+    }
+  ],
+  "query": {"text": "Sevan"}
+}

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "datasource": {"sourcename": "openstreetmap", "attribution": "© OpenStreetMap contributors", "license": "Open Database License", "url": "https://www.openstreetmap.org/copyright"},
+      "name": "Republic Square",
+      "country": "Armenia",
+      "country_code": "am",
+      "state": "Yerevan",
+      "city": "Yerevan",
+      "postcode": "0010",
+      "district": "Kentron",
+      "lon": 44.5126,
+      "lat": 40.1777,
+      "formatted": "Republic Square, Yerevan 0010, Armenia",
+      "address_line1": "Republic Square",
+      "address_line2": "Yerevan 0010, Armenia",
+      "category": "tourism.attraction",
+      "timezone": {"name": "Asia/Yerevan", "offset_STD": "+04:00", "offset_STD_seconds": 14400, "abbreviation_STD": "+04"},
+      "result_type": "amenity",
+      "rank": {"importance": 0.51, "popularity": 8.9, "confidence": 1, "match_type": "full_match"},
+      "place_id": "fake-place-1",
+      "bbox": {"lon1": 44.5118, "lat1": 40.1771, "lon2": 44.5134, "lat2": 40.1783}
+    },
+    {
+      "datasource": {"sourcename": "openstreetmap", "attribution": "© OpenStreetMap contributors", "license": "Open Database License", "url": "https://www.openstreetmap.org/copyright"},
+      "name": "Republic Square",
+      "country": "Armenia",
+      "country_code": "am",
+      "state": "Yerevan",
+      "city": "Yerevan",
+      "postcode": "0010",
+      "lon": 44.5139,
+      "lat": 40.1786,
+      "formatted": "Republic Square Metro Station, Yerevan 0010, Armenia",
+      "address_line1": "Republic Square Metro Station",
+      "address_line2": "Yerevan 0010, Armenia",
+      "category": "public_transport.subway",
+      "result_type": "amenity",
+      "rank": {"importance": 0.31, "confidence": 0.9, "match_type": "inner_part"},
+      "place_id": "fake-place-2"
+    }
+  ],
+  "query": {
+    "text": "Republic Square, Yerevan",
+    "parsed": {"street": "republic square", "city": "yerevan", "expected_type": "street"}
+  }
+}

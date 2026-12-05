@@ -24,6 +24,8 @@
         <module>logging-basics</module>
         <module>jwt-basics</module>
         <module>oauth2-login-github</module>
+        <module>weather-buddy</module>
+        <module>map-buddy</module>
     </modules>
 
     <properties>

@@ -1,0 +1,5 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "query": {"text": "Qwxzzzq Street 999", "parsed": {"street": "qwxzzzq street 999", "expected_type": "street"}}
+}
