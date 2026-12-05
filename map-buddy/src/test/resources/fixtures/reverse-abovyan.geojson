@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "datasource": {"sourcename": "openstreetmap", "attribution": "© OpenStreetMap contributors", "license": "Open Database License", "url": "https://www.openstreetmap.org/copyright"},
+        "country": "Armenia",
+        "country_code": "am",
+        "state": "Yerevan",
+        "city": "Yerevan",
+        "postcode": "0001",
+        "district": "Kentron",
+        "street": "Abovyan Street",
+        "housenumber": "1",
+        "lon": 44.51359,
+        "lat": 40.18112,
+        "distance": 4.2,
+        "result_type": "building",
+        "formatted": "Abovyan Street 1, Yerevan 0001, Armenia",
+        "address_line1": "Abovyan Street 1",
+        "address_line2": "Yerevan 0001, Armenia",
+        "category": "building",
+        "rank": {"importance": 0.0001, "popularity": 8.5},
+        "place_id": "fake-place-5"
+      },
+      "geometry": {"type": "Point", "coordinates": [44.51359, 40.18112]},
+      "bbox": [44.51349, 40.18102, 44.51369, 40.18122]
+    }
+  ],
+  "query": {"lat": 40.1811, "lon": 44.5136, "plus_code": "8GJ55GJ7+CC"}
+}

@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Broken Place",
+        "country": "Armenia",
+        "formatted": "Broken Place, Armenia",
+        "result_type": "amenity"
+      }
+    }
+  ],
+  "query": {"text": "Broken"}
+}

@@ -1,0 +1,11 @@
+{
+  "results": [
+    {
+      "name": "Broken Place",
+      "country": "Armenia",
+      "formatted": "Broken Place, Armenia",
+      "result_type": "amenity"
+    }
+  ],
+  "query": {"text": "Broken"}
+}

@@ -63,7 +63,13 @@ spring-tasks/
 │   ├── TODO.md
 │   ├── pom.xml
 │   └── src/
-└── weather-buddy/
+├── weather-buddy/
+│   ├── README.md
+│   ├── TODO.md
+│   ├── pom.xml
+│   ├── requests.http
+│   └── src/
+└── map-buddy/
     ├── README.md
     ├── TODO.md
     ├── pom.xml
@@ -82,9 +88,10 @@ logging-basics  - SLF4J + Logback: log levels, parameterized messages, MDC corre
 jwt-basics      - login, signed JWTs, bearer requests, and protected endpoints (port 8085)
 oauth2-login-github - browser login with GitHub, callback, session, and profile page (port 8086)
 weather-buddy   - call the public Open-Meteo API with RestClient: JSON DTOs, mapping, timeouts, provider errors (port 8087)
+map-buddy       - address finder with a Leaflet map: Geoapify geocoding with an API key, your own provider DTOs, coordinate order, errors (port 8088)
 ```
 
-The two user modules use the same `user_crud` database and `users` table. The product module uses a separate `product_catalog` database. The jobs, logging, JWT, GitHub login, and weather modules need no database. The weather module needs internet access when you run it, but not for its tests.
+The two user modules use the same `user_crud` database and `users` table. The product module uses a separate `product_catalog` database. The jobs, logging, JWT, GitHub login, weather, and map modules need no database. The weather and map modules need internet access when you run them, but not for their tests. The map module also needs free Geoapify API keys to run (see its README).
 
 ## What You Need
 
