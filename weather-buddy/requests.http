@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:8087
+
+### Complete: city search (expect 200 with a list of places)
+GET {{baseUrl}}/api/locations?name=Yerevan
+
+### Complete: no matching city (expect 200 with [])
+GET {{baseUrl}}/api/locations?name=Qwxzzzq
+
+### Complete: invalid city name (expect 400)
+GET {{baseUrl}}/api/locations?name=Y
+
+### Student tasks 1-4: current weather (expect 200; before the TODOs: 501 Not implemented yet)
+GET {{baseUrl}}/api/weather?latitude=40.18&longitude=44.51
+
+### Complete: latitude out of range (expect 400)
+GET {{baseUrl}}/api/weather?latitude=999&longitude=44.51
+
+### Complete: missing longitude (expect 400)
+GET {{baseUrl}}/api/weather?latitude=40.18
+
+### Provider request used by TODO 1 (direct call to Open-Meteo, for comparison only)
+GET https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current=temperature_2m,precipitation,weather_code,wind_speed_10m&timezone=auto&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm

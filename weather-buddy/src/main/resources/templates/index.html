@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  The only page of Weather Buddy.  PROVIDED - students do not need to change it.
+
+  Model attributes (all optional):
+    name, locations   - from GET /search
+    place, report     - from GET /weather
+    errorTitle, errorMessage, notImplemented - from PageExceptionHandler
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Buddy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <h1><a th:href="@{/}">Weather Buddy</a></h1>
+    <p class="intro">Find a city and see its current weather.</p>
+
+    <form class="search" th:action="@{/search}" method="get">
+        <label for="name">City</label>
+        <input id="name" name="name" type="text" placeholder="for example Yerevan"
+               th:value="${name}" required minlength="2" maxlength="100">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Error or unfinished TODO -->
+    <section th:if="${errorTitle}" class="notice" th:classappend="${notImplemented} ? 'todo' : 'error'">
+        <h2 th:text="${errorTitle}">Something went wrong</h2>
+        <p th:text="${errorMessage}">Message</p>
+        <p th:if="${notImplemented}">
+            This is not weather data. Finish the TODO in the Java code, then restart the app.
+            See <code>TODO.md</code>.
+        </p>
+    </section>
+
+    <!-- Search results -->
+    <section th:if="${locations != null}">
+        <h2>Places for "<span th:text="${name}">Yerevan</span>"</h2>
+        <p class="empty" th:if="${#lists.isEmpty(locations)}">
+            No city found. Check the spelling or try a bigger city nearby.
+        </p>
+        <ul class="locations" th:unless="${#lists.isEmpty(locations)}">
+            <li th:each="location : ${locations}"
+                th:with="label=${location.name + (location.region != null ? ', ' + location.region : '') + ', ' + location.country}">
+                <a th:href="@{/weather(latitude=${location.latitude}, longitude=${location.longitude}, place=${label})}">
+                    <strong th:text="${location.name}">Yerevan</strong>
+                </a>
+                <span class="details">
+                    <span th:if="${location.region}" th:text="${location.region}">Yerevan</span>
+                    <span th:text="${location.country}">Armenia</span>
+                    <small th:text="${#numbers.formatDecimal(location.latitude, 1, 2) + ', ' + #numbers.formatDecimal(location.longitude, 1, 2)}">40.18, 44.51</small>
+                </span>
+            </li>
+        </ul>
+        <p class="source">Location data based on <a href="https://www.geonames.org/">GeoNames</a>,
+            via <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo Geocoding API</a>.</p>
+    </section>
+
+    <!-- Current weather -->
+    <section th:if="${report != null}" class="weather" th:with="c=${report.current}">
+        <h2>Current weather<span th:if="${place}"> in <span th:text="${place}">Yerevan, Armenia</span></span></h2>
+        <p class="condition" th:text="${report.condition}">Overcast</p>
+        <dl>
+            <dt>Temperature</dt>
+            <dd th:text="${c.temperature + ' ' + c.temperatureUnit}">3.8 °C</dd>
+            <dt>Precipitation</dt>
+            <dd th:text="${c.precipitation + ' ' + c.precipitationUnit}">0.0 mm</dd>
+            <dt>Wind speed</dt>
+            <dd th:text="${c.windSpeed + ' ' + c.windSpeedUnit}">0.8 km/h</dd>
+            <dt>Time</dt>
+            <dd th:text="${#temporals.format(c.observedAt, 'yyyy-MM-dd HH:mm') + ' ' + c.timezone + ' (' + c.timezoneAbbreviation + ')'}">2026-12-05 12:15 Asia/Yerevan (GMT+4)</dd>
+        </dl>
+        <p class="tip" th:text="${report.recommendation}">No umbrella or jacket needed.</p>
+        <p class="note">The tip uses simple classroom rules.</p>
+    </section>
+
+    <footer>
+        <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        Free non-commercial API, no API key.
+    </footer>
+</main>
+</body>
+</html>
