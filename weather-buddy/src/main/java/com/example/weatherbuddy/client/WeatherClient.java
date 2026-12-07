@@ -2,10 +2,10 @@ package com.example.weatherbuddy.client;
 
 import com.example.weatherbuddy.config.HttpClientConfig;
 import com.example.weatherbuddy.dto.provider.ForecastResponse;
-import com.example.weatherbuddy.exception.TaskNotImplementedException;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 /**
  * Calls the Open-Meteo forecast API for the current weather.
@@ -29,19 +29,22 @@ public class WeatherClient {
     }
 
     public ForecastResponse currentWeather(double latitude, double longitude) {
-        // TODO 1: Weather client.
-        // Send GET {weather-base-url}/v1/forecast with these query parameters:
-        //     latitude          = latitude
-        //     longitude         = longitude
-        //     current           = CURRENT_FIELDS
-        //     timezone          = auto        (local time of the place)
-        //     temperature_unit  = celsius
-        //     wind_speed_unit   = kmh
-        //     precipitation_unit = mm
-        // Read the JSON body into ForecastResponse.class and return it.
-        // Like GeocodingClient: catch RestClientException and
-        //     throw errorTranslator.translate("weather", exception);
-        // Use GeocodingClient.search(...) as your example.
-        throw new TaskNotImplementedException(1, "weather client");
+        try {
+            return restClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/v1/forecast")
+                            .queryParam("latitude", latitude)
+                            .queryParam("longitude", longitude)
+                            .queryParam("current", CURRENT_FIELDS)
+                            .queryParam("timezone", "auto")
+                            .queryParam("temperature_unit", "celsius")
+                            .queryParam("wind_speed_unit", "kmh")
+                            .queryParam("precipitation_unit", "mm")
+                            .build())
+                    .retrieve()
+                    .body(ForecastResponse.class);
+        } catch (RestClientException exception) {
+            throw errorTranslator.translate("weather", exception);
+        }
     }
 }

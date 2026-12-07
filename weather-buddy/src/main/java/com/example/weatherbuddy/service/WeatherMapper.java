@@ -2,28 +2,47 @@ package com.example.weatherbuddy.service;
 
 import com.example.weatherbuddy.dto.CurrentWeather;
 import com.example.weatherbuddy.dto.provider.ForecastResponse;
-import com.example.weatherbuddy.exception.TaskNotImplementedException;
+import com.example.weatherbuddy.exception.ProviderDataException;
 import org.springframework.stereotype.Component;
 
-/**
- * Provider DTO (ForecastResponse) -> application DTO (CurrentWeather).
- */
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+
+/** Provider DTO (ForecastResponse) -> application DTO (CurrentWeather). */
 @Component
 public class WeatherMapper {
 
     public CurrentWeather toCurrentWeather(ForecastResponse response) {
-        // TODO 2: Response mapping.
-        // 1. If the response, "current", "current_units", "utc_offset_seconds" or any value we need
-        //    (time, temperature_2m, precipitation, weather_code, wind_speed_10m and their units)
-        //    is missing (null), throw new ProviderDataException("...").
-        //    Never use 0 for missing weather: 0 °C is real weather.
-        // 2. "current.time" is local time WITHOUT an offset, for example "2026-12-05T12:15".
-        //    Build the full timestamp:
-        //        LocalDateTime.parse(time)
-        //            .atOffset(ZoneOffset.ofTotalSeconds(utcOffsetSeconds))
-        // 3. Return new CurrentWeather(...) with latitude, longitude, the timestamp,
-        //    timezone, timezone_abbreviation, the three values with their units, and weather_code.
-        // Use LocationMapper as your example.
-        throw new TaskNotImplementedException(2, "response mapping");
+        if (response == null || response.latitude() == null || response.longitude() == null
+                || response.timezone() == null || response.timezoneAbbreviation() == null
+                || response.utcOffsetSeconds() == null || response.current() == null
+                || response.currentUnits() == null) {
+            throw new ProviderDataException("Open-Meteo forecast is missing required data");
+        }
+
+        ForecastResponse.Current current = response.current();
+        ForecastResponse.CurrentUnits units = response.currentUnits();
+        if (current.time() == null || current.temperature2m() == null || current.precipitation() == null
+                || current.weatherCode() == null || current.windSpeed10m() == null
+                || units.temperature2m() == null || units.precipitation() == null
+                || units.windSpeed10m() == null) {
+            throw new ProviderDataException("Open-Meteo forecast is missing required current values or units");
+        }
+
+        final OffsetDateTime observedAt;
+        try {
+            observedAt = LocalDateTime.parse(current.time())
+                    .atOffset(ZoneOffset.ofTotalSeconds(response.utcOffsetSeconds()));
+        } catch (RuntimeException exception) {
+            throw new ProviderDataException("Open-Meteo forecast returned an invalid observation time");
+        }
+
+        return new CurrentWeather(
+                response.latitude(), response.longitude(), observedAt,
+                response.timezone(), response.timezoneAbbreviation(),
+                current.temperature2m(), units.temperature2m(),
+                current.precipitation(), units.precipitation(),
+                current.windSpeed10m(), units.windSpeed10m(), current.weatherCode());
     }
 }

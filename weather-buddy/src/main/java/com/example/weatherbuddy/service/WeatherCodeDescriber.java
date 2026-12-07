@@ -1,24 +1,43 @@
 package com.example.weatherbuddy.service;
 
-import com.example.weatherbuddy.exception.TaskNotImplementedException;
 import org.springframework.stereotype.Component;
 
-/**
- * Turns a WMO weather code from Open-Meteo into readable text.
- * The table is in the docs: https://open-meteo.com/en/docs (section "WMO Weather interpretation codes").
- */
+/** Turns a WMO weather code from Open-Meteo into readable text. */
 @Component
 public class WeatherCodeDescriber {
 
     public String describe(int weatherCode) {
-        // TODO 3: Weather description.
-        // Return the text from the Open-Meteo table, for example:
-        //     0 -> "Clear sky"         3 -> "Overcast"        45 -> "Fog"
-        //    61 -> "Slight rain"      63 -> "Moderate rain"   71 -> "Slight snowfall"
-        //    95 -> "Thunderstorm"
-        // Cover every code in the table (a switch expression works well).
-        // Fallback for any other code:
-        //     "Unknown weather (code " + weatherCode + ")"
-        throw new TaskNotImplementedException(3, "weather description");
+        return switch (weatherCode) {
+            case 0 -> "Clear sky";
+            case 1 -> "Mainly clear";
+            case 2 -> "Partly cloudy";
+            case 3 -> "Overcast";
+            case 45 -> "Fog";
+            case 48 -> "Depositing rime fog";
+            case 51 -> "Light drizzle";
+            case 53 -> "Moderate drizzle";
+            case 55 -> "Dense drizzle";
+            case 56 -> "Light freezing drizzle";
+            case 57 -> "Dense freezing drizzle";
+            case 61 -> "Slight rain";
+            case 63 -> "Moderate rain";
+            case 65 -> "Heavy rain";
+            case 66 -> "Light freezing rain";
+            case 67 -> "Heavy freezing rain";
+            case 71 -> "Slight snowfall";
+            case 73 -> "Moderate snowfall";
+            case 75 -> "Heavy snowfall";
+            case 77 -> "Snow grains";
+            case 80 -> "Slight rain showers";
+            case 81 -> "Moderate rain showers";
+            case 82 -> "Violent rain showers";
+            case 85 -> "Slight snow showers";
+            case 86 -> "Heavy snow showers";
+            case 95 -> "Thunderstorm";
+            case 96 -> "Thunderstorm with slight hail";
+            case 97 -> "Heavy thunderstorm";
+            case 99 -> "Thunderstorm with heavy hail";
+            default -> "Unknown weather (code " + weatherCode + ")";
+        };
     }
 }

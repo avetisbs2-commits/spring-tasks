@@ -3,6 +3,7 @@ package com.example.mapbuddy.client;
 import com.example.mapbuddy.config.GeoapifyProperties;
 import com.example.mapbuddy.config.HttpClientConfig;
 import com.example.mapbuddy.dto.Location;
+import com.example.mapbuddy.dto.provider.GeoapifySearchResponse;
 import com.example.mapbuddy.exception.ProviderException;
 import com.example.mapbuddy.exception.ProviderTimeoutException;
 import com.example.mapbuddy.exception.TaskNotImplementedException;
@@ -11,8 +12,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+import java.net.SocketTimeoutException;
+import java.net.http.HttpTimeoutException;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.TimeoutException;
 
 /**
  * STUDENT TASK - the Geoapify integration (TODO 1 - 6).
@@ -65,8 +69,64 @@ public class GeoapifyGeocodingClient implements GeocodingClient {
         //   - No results (empty list, or the list is missing) -> return List.of().
         //   - A result without coordinates is unusable data -> throw a ProviderException.
         //   Write the mapping as a small private method, for example toLocation(YourResultDto).
-        throw new TaskNotImplementedException(1, "address search");
+        GeoapifySearchResponse response;
+
+        try {
+            response = restClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/v1/geocode/search")
+                            .queryParam("text", text)
+                            .queryParam("limit", limit)
+                            .queryParam("lang", "en")
+                            .queryParam("format", "json")
+                            .queryParam("apiKey", properties.apiKey())
+                            .build())
+                    .retrieve()
+                    .body(GeoapifySearchResponse.class);
+
+        } catch (RestClientException exception) {
+            throw translateError("address search", exception);
+        }
+
+        return toLocation(response);
     }
+
+
+private List<Location> toLocation(GeoapifySearchResponse response) {
+
+    if (response == null ||
+            response.results() == null ||
+            response.results().isEmpty()) {
+        return List.of();
+    }
+
+    return response.results().stream()
+            .map(result -> {
+                if (result == null ||
+                        result.lat() == null ||
+                        result.lon() == null ||
+                        !Double.isFinite(result.lat()) ||
+                        !Double.isFinite(result.lon()) ||
+                        result.lat() < -90 || result.lat() > 90 ||
+                        result.lon() < -180 || result.lon() > 180 ||
+                        result.formatted() == null ||
+                        result.formatted().isBlank()) {
+                    throw new ProviderException(
+                            "Geoapify returned invalid location data"
+                    );
+                }
+
+                return new Location(
+                        result.formatted(),
+                        result.lat(),
+                        result.lon(),
+                        result.city(),
+                        result.country()
+                );
+            })
+            .toList();
+}
+
 
     @Override
     public Optional<Location> reverse(double latitude, double longitude) {
@@ -81,7 +141,29 @@ public class GeoapifyGeocodingClient implements GeocodingClient {
         //   - First result -> Optional.of(location), the same mapping as TODO 3.
         //   - No result -> Optional.empty(). The page then shows "No address found".
         //   - Do not invent an address and do not return the clicked point as an address.
-        throw new TaskNotImplementedException(4, "reverse geocoding");
+        GeoapifySearchResponse response;
+
+        try {
+            response = restClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/v1/geocode/reverse")
+                            .queryParam("lat", latitude)
+                            .queryParam("lon", longitude)
+                            .queryParam("limit", 1)
+                            .queryParam("lang", "en")
+                            .queryParam("format", "json")
+                            .queryParam("apiKey", properties.apiKey())
+                            .build())
+                    .retrieve()
+                    .body(GeoapifySearchResponse.class);
+
+        } catch (RestClientException exception) {
+            throw translateError("reverse geocoding", exception);
+        }
+
+        return toLocation(response)
+                .stream()
+                .findFirst();
     }
 
     /**
@@ -102,6 +184,24 @@ public class GeoapifyGeocodingClient implements GeocodingClient {
         // NEVER put exception.getMessage() in your message: it can contain the request URL
         // with the API key. Never copy the provider's error body either.
         // Do not return an empty result here: a failure must stay a failure.
-        return new TaskNotImplementedException(6, "error translation for " + operation);
+        for (Throwable cause = exception;
+             cause != null;
+             cause = cause.getCause()) {
+
+            if (cause instanceof SocketTimeoutException ||
+                    cause instanceof HttpTimeoutException ||
+                    cause instanceof TimeoutException) {
+
+                return new ProviderTimeoutException(
+                        "Geoapify " + operation + " timed out",
+                        exception
+                );
+            }
+        }
+
+        return new ProviderException(
+                "Geoapify " + operation + " failed",
+                exception
+        );
     }
 }
